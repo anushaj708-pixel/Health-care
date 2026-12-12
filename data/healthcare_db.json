@@ -1,0 +1,430 @@
+{
+  "users": [
+    {
+      "id": "doc-huang",
+      "role": "doctor",
+      "email": "sarah.huang@medpulse.clinic",
+      "passwordHash": null,
+      "fullName": "Dr. Sarah Huang, MD",
+      "phone": "+1 (555) 234-8810",
+      "dateOfBirth": "1982-05-14",
+      "gender": "Female",
+      "bloodGroup": "O+",
+      "allergies": "None",
+      "emergencyContactName": "Clinic Administration",
+      "emergencyContactPhone": "+1 (555) 234-8800",
+      "specialty": "Cardiology",
+      "licenseNumber": "MD-CA-48291",
+      "avatarUrl": "/src/assets/images/doctor_elena_vance_1797056281721.jpg",
+      "bio": "Board-certified cardiologist specializing in preventive hypertension care, arrhythmia diagnostics, and cardiac risk management.",
+      "roomNumber": "Suite 304",
+      "isSandbox": true,
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "doc-chen",
+      "role": "doctor",
+      "email": "kenneth.chen@medpulse.clinic",
+      "passwordHash": null,
+      "fullName": "Dr. Kenneth Chen, MD",
+      "phone": "+1 (555) 234-8824",
+      "dateOfBirth": "1985-11-02",
+      "gender": "Male",
+      "bloodGroup": "A+",
+      "allergies": "None",
+      "emergencyContactName": "Clinic Administration",
+      "emergencyContactPhone": "+1 (555) 234-8800",
+      "specialty": "Internal Medicine",
+      "licenseNumber": "MD-CA-51904",
+      "avatarUrl": "/src/assets/images/doctor_marcus_chen_1797056281606.jpg",
+      "bio": "Internal medicine specialist focused on metabolic wellness, acute diagnostics, chronic condition care, and evidence-based primary medicine.",
+      "roomNumber": "Suite 212",
+      "isSandbox": false,
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "doc-sharma",
+      "role": "doctor",
+      "email": "priya.sharma@medpulse.clinic",
+      "passwordHash": null,
+      "fullName": "Dr. Priya Sharma, MD",
+      "phone": "+1 (555) 234-8837",
+      "dateOfBirth": "1986-08-21",
+      "gender": "Female",
+      "bloodGroup": "B+",
+      "allergies": "None",
+      "emergencyContactName": "Clinic Administration",
+      "emergencyContactPhone": "+1 (555) 234-8800",
+      "specialty": "Family Medicine & Pulmonology",
+      "licenseNumber": "MD-CA-54312",
+      "avatarUrl": "/src/assets/images/doctor_priya_nair_1797056281154.jpg",
+      "bio": "Family physician and pulmonology consultant caring for respiratory conditions, seasonal illness, allergies, and preventive checkups.",
+      "roomNumber": "Suite 108",
+      "isSandbox": false,
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "pat-demo",
+      "role": "patient",
+      "email": "maya.lin@example.com",
+      "passwordHash": null,
+      "fullName": "Maya Lin",
+      "phone": "+1 (555) 890-3341",
+      "dateOfBirth": "1991-03-19",
+      "gender": "Female",
+      "bloodGroup": "A+",
+      "allergies": "Penicillin (mild rash)",
+      "emergencyContactName": "David Lin (Brother)",
+      "emergencyContactPhone": "+1 (555) 890-9912",
+      "isSandbox": true,
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "pat-sample-2",
+      "role": "patient",
+      "email": "robert.alvarez@example.com",
+      "passwordHash": null,
+      "fullName": "Robert Alvarez",
+      "phone": "+1 (555) 742-1190",
+      "dateOfBirth": "1974-09-08",
+      "gender": "Male",
+      "bloodGroup": "O-",
+      "allergies": "Sulfa drugs",
+      "emergencyContactName": "Elena Alvarez (Spouse)",
+      "emergencyContactPhone": "+1 (555) 742-1191",
+      "isSandbox": false,
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt-101",
+      "patientId": "pat-demo",
+      "patientName": "Maya Lin",
+      "doctorId": "doc-huang",
+      "doctorName": "Dr. Sarah Huang, MD",
+      "doctorSpecialty": "Cardiology",
+      "appointmentDate": "2026-12-13",
+      "timeSlot": "10:30 AM",
+      "visitType": "In-Person",
+      "reason": "Routine blood pressure follow-up & lipid panel review",
+      "status": "Scheduled",
+      "doctorNotes": "Bring 7-day home blood pressure cuff log.",
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "apt-102",
+      "patientId": "pat-sample-2",
+      "patientName": "Robert Alvarez",
+      "doctorId": "doc-huang",
+      "doctorName": "Dr. Sarah Huang, MD",
+      "doctorSpecialty": "Cardiology",
+      "appointmentDate": "2026-12-12",
+      "timeSlot": "01:30 PM",
+      "visitType": "Telehealth",
+      "reason": "Medication titration check & occasional palpitations",
+      "status": "Scheduled",
+      "doctorNotes": "",
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "apt-103",
+      "patientId": "pat-demo",
+      "patientName": "Maya Lin",
+      "doctorId": "doc-sharma",
+      "doctorName": "Dr. Priya Sharma, MD",
+      "doctorSpecialty": "Family Medicine & Pulmonology",
+      "appointmentDate": "2026-11-18",
+      "timeSlot": "09:30 AM",
+      "visitType": "In-Person",
+      "reason": "Annual preventive physical & spirometry baseline",
+      "status": "Completed",
+      "doctorNotes": "Vitals stable. Continue regular aerobic exercise and vitamin D supplementation.",
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-201",
+      "patientId": "pat-demo",
+      "prescribedBy": "Dr. Sarah Huang, MD",
+      "medicineName": "Lisinopril",
+      "dosage": "10 mg",
+      "frequency": "Once daily",
+      "scheduleTimes": [
+        "08:00"
+      ],
+      "startDate": "2026-10-01",
+      "endDate": "2027-04-01",
+      "instructions": "Take each morning with water; monitor blood pressure weekly.",
+      "active": true,
+      "takenToday": {
+        "08:00": true
+      },
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "med-202",
+      "patientId": "pat-demo",
+      "prescribedBy": "Dr. Priya Sharma, MD",
+      "medicineName": "Vitamin D3 (Cholecalciferol)",
+      "dosage": "2000 IU",
+      "frequency": "Once daily",
+      "scheduleTimes": [
+        "13:00"
+      ],
+      "startDate": "2026-11-18",
+      "endDate": "2027-05-18",
+      "instructions": "Take with lunch for optimal absorption.",
+      "active": true,
+      "takenToday": {
+        "13:00": false
+      },
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "med-203",
+      "patientId": "pat-demo",
+      "prescribedBy": "Dr. Kenneth Chen, MD",
+      "medicineName": "Magnesium Glycinate",
+      "dosage": "200 mg",
+      "frequency": "Evening",
+      "scheduleTimes": [
+        "21:00"
+      ],
+      "startDate": "2026-11-20",
+      "endDate": "2027-02-20",
+      "instructions": "Take 1 hour before bedtime for muscle relaxation and sleep quality.",
+      "active": true,
+      "takenToday": {
+        "21:00": false
+      },
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    }
+  ],
+  "healthRecords": [
+    {
+      "id": "rec-301",
+      "patientId": "pat-demo",
+      "patientName": "Maya Lin",
+      "recordedBy": "Dr. Sarah Huang, MD",
+      "recordType": "Lab Report",
+      "title": "Comprehensive Metabolic & Lipid Panel",
+      "summary": "Fasting lipid panel and metabolic markers within healthy clinical ranges. HDL improved by 6 mg/dL since prior visit.",
+      "metrics": [
+        {
+          "label": "Total Cholesterol",
+          "value": "176",
+          "unit": "mg/dL"
+        },
+        {
+          "label": "LDL Cholesterol",
+          "value": "98",
+          "unit": "mg/dL"
+        },
+        {
+          "label": "HDL Cholesterol",
+          "value": "62",
+          "unit": "mg/dL"
+        },
+        {
+          "label": "Fasting Glucose",
+          "value": "89",
+          "unit": "mg/dL"
+        },
+        {
+          "label": "HbA1c",
+          "value": "5.2",
+          "unit": "%"
+        }
+      ],
+      "recordDate": "2026-11-25",
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "rec-302",
+      "patientId": "pat-demo",
+      "patientName": "Maya Lin",
+      "recordedBy": "Dr. Priya Sharma, MD",
+      "recordType": "Vitals & Checkup",
+      "title": "Annual Preventive Wellness Checkup",
+      "summary": "Normal cardiopulmonary exam with clear lung fields bilaterally. Recommended continued hydration and routine annual follow-up.",
+      "metrics": [
+        {
+          "label": "Blood Pressure",
+          "value": "118/76",
+          "unit": "mmHg"
+        },
+        {
+          "label": "Resting Pulse",
+          "value": "68",
+          "unit": "bpm"
+        },
+        {
+          "label": "SpO2",
+          "value": "99",
+          "unit": "%"
+        },
+        {
+          "label": "Temperature",
+          "value": "36.7",
+          "unit": "°C"
+        }
+      ],
+      "recordDate": "2026-11-18",
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    },
+    {
+      "id": "rec-303",
+      "patientId": "pat-sample-2",
+      "patientName": "Robert Alvarez",
+      "recordedBy": "Dr. Sarah Huang, MD",
+      "recordType": "Diagnosis Summary",
+      "title": "Mild Essential Hypertension Management",
+      "summary": "Initiated lifestyle sodium reduction and ambulatory BP monitoring. Follow-up telehealth consult scheduled.",
+      "metrics": [
+        {
+          "label": "Blood Pressure",
+          "value": "138/86",
+          "unit": "mmHg"
+        },
+        {
+          "label": "Resting Pulse",
+          "value": "76",
+          "unit": "bpm"
+        }
+      ],
+      "recordDate": "2026-12-01",
+      "createdAt": "2026-12-12T11:18:36.431Z"
+    }
+  ],
+  "symptomAssessments": [
+    {
+      "id": "asm-619672a2",
+      "patientId": "pat-demo",
+      "symptoms": [
+        "Fever or Chills",
+        "Persistent Cough"
+      ],
+      "freeText": "mild fever for 2 days",
+      "vitals": {
+        "age": 32,
+        "temperatureC": 38.1,
+        "heartRate": 88,
+        "systolicBp": 118,
+        "spo2": 98
+      },
+      "mlPredictions": [
+        {
+          "condition": "Seasonal Influenza / Viral URI",
+          "category": "Infectious & Respiratory",
+          "probability": 87,
+          "riskLevel": "Elevated",
+          "recommendedSpecialty": "Family Medicine & Pulmonology",
+          "matchedIndicators": [
+            {
+              "feature": "Fever or Chills",
+              "impact": 26.1
+            },
+            {
+              "feature": "Persistent Cough",
+              "impact": 20.7
+            },
+            {
+              "feature": "Elevated temp (38.1°C)",
+              "impact": 20.7
+            }
+          ]
+        },
+        {
+          "condition": "Lower Respiratory / Pneumonia Risk",
+          "category": "Pulmonary",
+          "probability": 51,
+          "riskLevel": "Moderate",
+          "recommendedSpecialty": "Family Medicine & Pulmonology",
+          "matchedIndicators": [
+            {
+              "feature": "Persistent Cough",
+              "impact": 24.3
+            },
+            {
+              "feature": "Fever or Chills",
+              "impact": 20.7
+            }
+          ]
+        },
+        {
+          "condition": "Urinary Tract Infection Risk",
+          "category": "Urologic",
+          "probability": 29,
+          "riskLevel": "Low",
+          "recommendedSpecialty": "Internal Medicine",
+          "matchedIndicators": [
+            {
+              "feature": "Fever or Chills",
+              "impact": 15.3
+            },
+            {
+              "feature": "Fever (38.1°C)",
+              "impact": 10.8
+            }
+          ]
+        },
+        {
+          "condition": "Acute Gastroenteritis / GI Distress",
+          "category": "Gastrointestinal",
+          "probability": 27,
+          "riskLevel": "Low",
+          "recommendedSpecialty": "Internal Medicine",
+          "matchedIndicators": [
+            {
+              "feature": "Fever or Chills",
+              "impact": 10.8
+            },
+            {
+              "feature": "Low-grade fever (38.1°C)",
+              "impact": 8.1
+            }
+          ]
+        },
+        {
+          "condition": "Seasonal Allergic Rhinitis",
+          "category": "Allergy & Immunology",
+          "probability": 21,
+          "riskLevel": "Low",
+          "recommendedSpecialty": "Family Medicine & Pulmonology",
+          "matchedIndicators": [
+            {
+              "feature": "Persistent Cough",
+              "impact": 9.9
+            }
+          ]
+        }
+      ],
+      "aiGuidance": {
+        "summary": "Your mild fever of 38.1°C over two days and persistent cough commonly occur with everyday respiratory illnesses, while your heart rate, blood pressure, and oxygen level of 98% remain within typical ranges. Automated screening indicators only highlight statistical patterns and are not a medical diagnosis. Please consult a licensed physician to properly evaluate your symptoms and confirm the cause.",
+        "urgency": "Schedule Doctor Visit",
+        "possibleFactors": [
+          "Common viral upper respiratory infections or seasonal influenza, which frequently cause fever, chills, and coughing.",
+          "Lower airway irritation or bronchitis, which can lead to a lingering cough.",
+          "Early lower respiratory or secondary bacterial infections that a clinician can check during a physical exam."
+        ],
+        "selfCareSteps": [
+          "Prioritize rest and drink plenty of fluids such as water, warm tea, or clear broths to stay hydrated.",
+          "Monitor your temperature and symptoms daily, and check with a clinician or pharmacist before using over-the-counter fever reducers or cough medications.",
+          "Use a cool-mist humidifier or breathe in steam from a warm shower to soothe throat and airway irritation.",
+          "Limit close contact with others and wash your hands regularly until your fever resolves."
+        ],
+        "whenToSeekCare": [
+          "Difficulty breathing, shortness of breath, rapid breathing, or chest pain and tightness.",
+          "A fever that rises significantly, returns after improving, or lasts longer than three to four days.",
+          "Coughing up blood, experiencing severe weakness or dizziness, or feeling unable to keep fluids down.",
+          "New confusion, bluish lips or face, or a home pulse oximeter reading dropping below 95%."
+        ],
+        "recommendedSpecialty": "Family Medicine or Internal Medicine",
+        "disclaimer": "Informational support only — not a medical diagnosis. Always consult a qualified healthcare professional before making medical decisions."
+      },
+      "createdAt": "2026-12-12T11:36:08.881Z"
+    }
+  ]
+}
