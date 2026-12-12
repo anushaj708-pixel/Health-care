@@ -1,0 +1,6 @@
+{
+  "name": "MedPulse Smart Healthcare",
+  "description": "AI-based smart healthcare management system with symptom analysis, machine learning health risk prediction, appointment booking, medication reminders, health records, emergency support, and a clinician dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
