@@ -1,8 +1,19 @@
-import { ArrowRight, Calendar, Check, FileText, HeartPulse, Pill, ShieldAlert } from 'lucide-react';
+import {
+  ArrowRight,
+  Calendar,
+  Check,
+  FileText,
+  HeartPulse,
+  MessageSquare,
+  Pill,
+  ShieldAlert,
+  Sun,
+} from 'lucide-react';
 import { api } from '../lib/api.ts';
 import type {
   Appointment,
   HealthRecord,
+  HealthTipItem,
   Medication,
   PublicUser,
   SymptomAssessment,
@@ -11,6 +22,7 @@ import type {
 export type PatientTab =
   | 'overview'
   | 'symptom-ai'
+  | 'health-chat'
   | 'appointments'
   | 'medications'
   | 'records'
@@ -22,6 +34,7 @@ interface PatientOverviewViewProps {
   medications: Medication[];
   records: HealthRecord[];
   assessments: SymptomAssessment[];
+  healthTips: HealthTipItem[];
   onNavigate: (tab: PatientTab) => void;
   onMedicationUpdated: (med: Medication) => void;
 }
@@ -32,6 +45,7 @@ export function PatientOverviewView({
   medications,
   records,
   assessments,
+  healthTips,
   onNavigate,
   onMedicationUpdated,
 }: PatientOverviewViewProps) {
@@ -60,7 +74,7 @@ export function PatientOverviewView({
 
   return (
     <div className="space-y-8">
-      {/* Greeting + Primary CTA */}
+      {/* Greeting + Primary Actions */}
       <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
         <div>
           <h2 className="font-display text-xl font-bold text-slate-900">
@@ -71,14 +85,24 @@ export function PatientOverviewView({
             {user.emergencyContactName}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('symptom-ai')}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0"
-        >
-          <HeartPulse className="h-4 w-4" />
-          Check Symptoms & Risk
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigate('health-chat')}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+          >
+            <MessageSquare className="h-4 w-4 text-teal-700" />
+            Ask AI Assistant
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('symptom-ai')}
+            className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0"
+          >
+            <HeartPulse className="h-4 w-4" />
+            Check Symptoms & Risk
+          </button>
+        </div>
       </div>
 
       {/* 4-Column Metric Summary Strip */}
@@ -123,14 +147,14 @@ export function PatientOverviewView({
           className="p-5 text-left transition-colors hover:bg-slate-50"
         >
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Health Records</span>
+            <span>Medical Reports</span>
             <FileText className="h-4 w-4 text-teal-700" />
           </div>
           <div className="mt-2 font-mono text-lg font-semibold text-slate-900 tabular-nums">
             {records.length}
           </div>
           <div className="mt-1 truncate text-xs text-slate-600">
-            {records[0] ? `Latest: ${records[0].title}` : 'Upload baseline labs'}
+            {records[0] ? `Latest: ${records[0].title}` : 'Upload baseline reports'}
           </div>
         </button>
 
@@ -164,7 +188,7 @@ export function PatientOverviewView({
               onClick={() => onNavigate('medications')}
               className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-800"
             >
-              Manage
+              Manage & Info
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -215,7 +239,7 @@ export function PatientOverviewView({
         <section className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-6">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <h3 className="font-display text-base font-semibold text-slate-900">
-              Recent Health Records
+              Recent Medical Reports
             </h3>
             <button
               type="button"
@@ -229,7 +253,7 @@ export function PatientOverviewView({
 
           {records.length === 0 ? (
             <p className="py-8 text-center text-sm text-slate-500">
-              No health records uploaded yet.
+              No medical reports uploaded yet.
             </p>
           ) : (
             <div className="mt-4 divide-y divide-slate-100">
@@ -246,6 +270,41 @@ export function PatientOverviewView({
           )}
         </section>
       </div>
+
+      {/* Daily Health Tips & Preventive Care */}
+      {healthTips.length > 0 && (
+        <section className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2">
+              <Sun className="h-5 w-5 text-teal-700" />
+              <h3 className="font-display text-base font-semibold text-slate-900">
+                Daily Health Tips & Preventive Care
+              </h3>
+            </div>
+            <span className="text-xs text-slate-500">Updated daily</span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {healthTips.slice(0, 6).map((tip) => (
+              <article
+                key={tip.id}
+                className="rounded-lg border border-slate-200 bg-slate-50 p-4"
+              >
+                <div className="text-xs font-medium text-teal-700">{tip.category}</div>
+                <h4 className="mt-1 font-display text-sm font-semibold text-slate-900">
+                  {tip.title}
+                </h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  {tip.suggestion}
+                </p>
+                <p className="mt-2 text-xs text-slate-500">
+                  Benefit: {tip.preventiveBenefit}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Emergency Support Quick Strip */}
       <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">

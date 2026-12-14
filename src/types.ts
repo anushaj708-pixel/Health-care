@@ -73,6 +73,12 @@ export type HealthRecordType =
   | 'Vitals & Checkup'
   | 'Imaging';
 
+export interface ReportAttachment {
+  fileName: string;
+  mimeType: string;
+  dataUrl: string;
+}
+
 export interface HealthRecord {
   id: string;
   patientId: string;
@@ -82,6 +88,7 @@ export interface HealthRecord {
   title: string;
   summary: string;
   metrics: Array<{ label: string; value: string; unit: string }>;
+  attachment?: ReportAttachment;
   recordDate: string;
   createdAt: string;
 }
@@ -137,4 +144,29 @@ export interface EmergencyDirectoryItem {
   availability: string;
   description: string;
   priority: 'critical' | 'urgent' | 'support';
+}
+
+export interface MedicineInfoItem {
+  id: string;
+  name: string;
+  genericName: string;
+  category: string;
+  commonUses: string;
+  typicalNotes: string;
+  precautions: string;
+}
+
+export interface HealthTipItem {
+  id: string;
+  category: string;
+  title: string;
+  suggestion: string;
+  preventiveBenefit: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: string;
 }

@@ -4,8 +4,11 @@ import type {
   EmergencyDirectoryItem,
   HealthRecord,
   HealthRecordType,
+  HealthTipItem,
   Medication,
+  MedicineInfoItem,
   PublicUser,
+  ReportAttachment,
   SymptomAssessment,
   UserRole,
   VisitType,
@@ -51,6 +54,22 @@ export const api = {
     requestJson<{
       catalog: Array<{ id: string; label: string; system: string }>;
     }>('/api/symptoms/catalog'),
+  getMedicineInfo: () =>
+    requestJson<{ medicines: MedicineInfoItem[] }>('/api/medicines/info'),
+  getHealthTips: () =>
+    requestJson<{ tips: HealthTipItem[] }>('/api/health-tips'),
+
+  sendHealthChat: (messages: Array<{ role: 'user' | 'assistant'; content: string }>) =>
+    requestJson<{ reply: string; disclaimer: string }>('/api/ai/chat', {
+      method: 'POST',
+      body: JSON.stringify({ messages }),
+    }),
+
+  lookupMedicine: (query: string) =>
+    requestJson<{ medicine: MedicineInfoItem }>('/api/ai/medicine-info', {
+      method: 'POST',
+      body: JSON.stringify({ query }),
+    }),
 
   register: (payload: {
     role: UserRole;
@@ -164,6 +183,7 @@ export const api = {
     title: string;
     summary: string;
     metrics: Array<{ label: string; value: string; unit: string }>;
+    attachment?: ReportAttachment;
     recordDate?: string;
   }) =>
     requestJson<{ record: HealthRecord }>('/api/records', {

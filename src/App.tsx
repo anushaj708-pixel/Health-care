@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   Pill,
   ShieldAlert,
   Stethoscope,
@@ -17,6 +18,7 @@ import { api, setAuthToken } from './lib/api.ts';
 import { AuthPortal } from './components/AuthPortal.tsx';
 import { PatientOverviewView, type PatientTab } from './components/PatientOverviewView.tsx';
 import { SymptomCheckerView } from './components/SymptomCheckerView.tsx';
+import { HealthChatbotView } from './components/HealthChatbotView.tsx';
 import { AppointmentsView } from './components/AppointmentsView.tsx';
 import { MedicationsView } from './components/MedicationsView.tsx';
 import { HealthRecordsView } from './components/HealthRecordsView.tsx';
@@ -27,7 +29,9 @@ import type {
   DoctorSummary,
   EmergencyDirectoryItem,
   HealthRecord,
+  HealthTipItem,
   Medication,
+  MedicineInfoItem,
   PublicUser,
   SymptomAssessment,
 } from './types.ts';
@@ -41,6 +45,8 @@ export default function App() {
   const [symptomCatalog, setSymptomCatalog] = useState<
     Array<{ id: string; label: string; system: string }>
   >([]);
+  const [medicineReference, setMedicineReference] = useState<MedicineInfoItem[]>([]);
+  const [healthTips, setHealthTips] = useState<HealthTipItem[]>([]);
 
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [medications, setMedications] = useState<Medication[]>([]);
@@ -61,11 +67,15 @@ export default function App() {
       api.getDoctors(),
       api.getEmergencyDirectory(),
       api.getSymptomCatalog(),
+      api.getMedicineInfo(),
+      api.getHealthTips(),
     ])
-      .then(([docRes, emgRes, catRes]) => {
+      .then(([docRes, emgRes, catRes, medInfoRes, tipsRes]) => {
         setDoctors(docRes.doctors);
         setEmergencyDirectory(emgRes.directory);
         setSymptomCatalog(catRes.catalog);
+        setMedicineReference(medInfoRes.medicines);
+        setHealthTips(tipsRes.tips);
       })
       .catch((err) => {
         console.error('Failed to load initial metadata:', err);
@@ -130,9 +140,10 @@ export default function App() {
   const patientNav: Array<{ id: PatientTab; label: string; icon: typeof LayoutDashboard }> = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'symptom-ai', label: 'Symptom AI & ML Risk', icon: HeartPulse },
+    { id: 'health-chat', label: 'AI Health Chatbot', icon: MessageSquare },
     { id: 'appointments', label: 'Appointments', icon: Calendar },
-    { id: 'medications', label: 'Medications', icon: Pill },
-    { id: 'records', label: 'Health Records', icon: FileText },
+    { id: 'medications', label: 'Medicines & Info', icon: Pill },
+    { id: 'records', label: 'Medical Reports', icon: FileText },
     { id: 'emergency', label: 'Emergency & Profile', icon: ShieldAlert },
   ];
 
@@ -391,6 +402,7 @@ export default function App() {
                   medications={medications}
                   records={records}
                   assessments={assessments}
+                  healthTips={healthTips}
                   onNavigate={(tab) => setPatientTab(tab)}
                   onMedicationUpdated={(updated) =>
                     setMedications((prev) =>
@@ -413,6 +425,8 @@ export default function App() {
                 />
               )}
 
+              {patientTab === 'health-chat' && <HealthChatbotView />}
+
               {patientTab === 'appointments' && (
                 <AppointmentsView
                   doctors={doctors}
@@ -432,6 +446,7 @@ export default function App() {
               {patientTab === 'medications' && (
                 <MedicationsView
                   medications={medications}
+                  medicineReference={medicineReference}
                   onMedicationCreated={(med) =>
                     setMedications((prev) => [med, ...prev])
                   }

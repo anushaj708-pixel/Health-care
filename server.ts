@@ -6,7 +6,9 @@ import { createServer as createViteServer } from 'vite';
 import 'dotenv/config';
 
 import {
+  DAILY_HEALTH_TIPS,
   EMERGENCY_DIRECTORY,
+  MEDICINE_REFERENCE,
   findSandboxUser,
   getDb,
   getDoctorsList,
@@ -17,10 +19,15 @@ import {
   verifyPassword,
 } from './server/store.ts';
 import { predictDiseaseRisks, SYMPTOM_CATALOG } from './server/mlPredictor.ts';
-import { generateSymptomGuidance } from './server/geminiService.ts';
+import {
+  answerHealthQuestion,
+  generateSymptomGuidance,
+  lookupMedicineInfo,
+} from './server/geminiService.ts';
 import type {
   AppointmentStatus,
   HealthRecordType,
+  ReportAttachment,
   UserRole,
   VisitType,
   VitalsInput,
@@ -117,6 +124,69 @@ async function startServer() {
 
   app.get('/api/symptoms/catalog', (_req, res) => {
     res.json({ catalog: SYMPTOM_CATALOG });
+  });
+
+  app.get('/api/medicines/info', (_req, res) => {
+    res.json({ medicines: MEDICINE_REFERENCE });
+  });
+
+  app.get('/api/health-tips', (_req, res) => {
+    res.json({ tips: DAILY_HEALTH_TIPS });
+  });
+
+  // AI Health Chatbot (Protected)
+  app.post('/api/ai/chat', requireAuth, async (req: AuthRequest, res) => {
+    const rawMessages: unknown[] = Array.isArray(req.body?.messages) ? req.body.messages : [];
+    const messages = rawMessages
+      .filter((m): m is { role: 'user' | 'assistant'; content: string } => {
+        if (typeof m !== 'object' || m === null) return false;
+        const item = m as { role?: unknown; content?: unknown };
+        return (
+          (item.role === 'user' || item.role === 'assistant') &&
+          typeof item.content === 'string' &&
+          item.content.trim().length > 0
+        );
+      })
+      .map((m) => ({
+        role: m.role,
+        content: sanitizeStr(m.content, 1000),
+      }))
+      .slice(-10);
+
+    if (messages.length === 0) {
+      res.status(400).json({ error: 'Please enter a healthcare question.' });
+      return;
+    }
+
+    try {
+      const result = await answerHealthQuestion(messages);
+      res.json(result);
+    } catch (err: unknown) {
+      console.error('AI health chat error:', err);
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Unable to reach AI health assistant. Please verify your API key in Settings > Secrets.';
+      res.status(502).json({ error: message });
+    }
+  });
+
+  // AI Medicine Reference Lookup (Protected)
+  app.post('/api/ai/medicine-info', requireAuth, async (req: AuthRequest, res) => {
+    const query = sanitizeStr(req.body?.query, 100);
+    if (query.length < 2) {
+      res.status(400).json({ error: 'Please enter a medicine name to look up.' });
+      return;
+    }
+    try {
+      const medicine = await lookupMedicineInfo(query);
+      res.json({ medicine });
+    } catch (err: unknown) {
+      console.error('AI medicine lookup error:', err);
+      const message =
+        err instanceof Error ? err.message : 'Unable to retrieve medication information.';
+      res.status(502).json({ error: message });
+    }
   });
 
   // Auth: Register (Patient or Doctor)
@@ -607,6 +677,33 @@ async function startServer() {
       .filter((m: { label: string; value: string; unit: string }) => m.label && m.value)
       .slice(0, 8);
 
+    let attachment: ReportAttachment | undefined;
+    const rawAtt = req.body?.attachment;
+    if (rawAtt && typeof rawAtt === 'object') {
+      const fileName = sanitizeStr((rawAtt as { fileName?: unknown }).fileName, 120);
+      const mimeType = sanitizeStr((rawAtt as { mimeType?: unknown }).mimeType, 60);
+      const dataUrl =
+        typeof (rawAtt as { dataUrl?: unknown }).dataUrl === 'string'
+          ? (rawAtt as { dataUrl: string }).dataUrl
+          : '';
+      const allowedMimes = ['application/pdf', 'image/png', 'image/jpeg', 'text/plain'];
+      const expectedPrefix = `data:${mimeType};base64,`;
+      if (
+        fileName &&
+        allowedMimes.includes(mimeType) &&
+        dataUrl.startsWith(expectedPrefix) &&
+        dataUrl.length <= 750_000
+      ) {
+        attachment = { fileName, mimeType, dataUrl };
+      } else if (dataUrl.length > 750_000) {
+        res.status(400).json({ error: 'Uploaded report file must be 500 KB or smaller.' });
+        return;
+      } else if (fileName || dataUrl) {
+        res.status(400).json({ error: 'Supported report formats are PDF, PNG, JPG, or TXT.' });
+        return;
+      }
+    }
+
     const record = {
       id: `rec-${crypto.randomUUID().slice(0, 8)}`,
       patientId: targetPatient.id,
@@ -616,6 +713,7 @@ async function startServer() {
       title,
       summary,
       metrics,
+      attachment,
       recordDate: sanitizeStr(req.body?.recordDate, 20) || new Date().toISOString().slice(0, 10),
       createdAt: new Date().toISOString(),
     };
